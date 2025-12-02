@@ -21,7 +21,7 @@ config.set_quoted('SZ_VERSION', 'Not specified')
 config.set_quoted('ZL_VERSION', 'Not specified')
 config.set_quoted('PQ_VERSION', 'Not specified')
 
-# Optional third‑party libraries
+# Optional third‑party libraries (some required for this build)
 zlib_dep   = dependency('zlib', required : true)
 hdf5_dep   = dependency('hdf5', required : true)
 pq_dep     = dependency('libpq', required : true)
@@ -32,8 +32,7 @@ if not metis_dep.found()
   metis_dep = cc.find_library('metis', required : true)
 endif
 
-# PETSc and Check are optional
-petsc_dep  = dependency('petsc', required : false)
+# Check is optional (used only for tests)
 check_dep  = dependency('check', required : false)
 
 # BLAS / LAPACK are required
@@ -55,10 +54,6 @@ endif
 
 if metis_dep.found()
   config.set('HAVE_METIS', 1)
-endif
-
-if petsc_dep.found()
-  config.set('HAVE_PETSC', 1)
 endif
 
 # MPI is a hard requirement; rely on system MPI toolchain/libs.

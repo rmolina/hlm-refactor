@@ -37,14 +37,6 @@ libasynch_sources = files(
   'steppers/forced.c',
 )
 
-if petsc_dep.found()
-  libasynch_sources += files(
-    'assim/ancillary.c',
-    'assim/linear_least_squares.c',
-    'assim/models.c',
-  )
-endif
-
 libasynch = static_library(
   'asynch',
   libasynch_sources,
@@ -54,7 +46,6 @@ libasynch = static_library(
     hdf5_dep,
     pq_dep,
     metis_dep,
-    petsc_dep,
     blas_dep,
     lapack_dep,
     m_dep,
@@ -76,25 +67,6 @@ asynch_exe = executable(
     m_dep,
   ],
   install : true)
-
-if petsc_dep.found()
-  assim_exe = executable(
-    'assim',
-    ['optparse.c', 'assim_cli.c'],
-    include_directories : [src_inc, config_inc],
-    link_with : libasynch,
-    dependencies : [
-      zlib_dep,
-      hdf5_dep,
-      pq_dep,
-      metis_dep,
-      petsc_dep,
-      blas_dep,
-      lapack_dep,
-      m_dep,
-    ],
-    install : true)
-endif
 
 install_headers(
   'structs.h',
