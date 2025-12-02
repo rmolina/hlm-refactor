@@ -503,18 +503,24 @@ void Asynch_Advance_Handle_Reservoir_Rewrite(AsynchSolver* asynch, int print_lev
     Advance_Handle_Reservoir_Rewrite(asynch->my_sys, asynch->my_N, asynch->globals, asynch->outputfile, print_level);
 }
 
-void Asynch_Advance_Update_Forcings_And_Steps(AsynchSolver* asynch, int print_level)
+void Asynch_Advance_Update_Forcings(AsynchSolver* asynch, int print_level)
 {
-    Advance_Update_Forcings_And_Steps(
+    Advance_Update_Forcings(
         asynch->sys, asynch->N,
-        asynch->my_sys, asynch->my_N,
-        asynch->globals,
         asynch->assignments, asynch->getting,
         asynch->res_list, asynch->res_size,
         asynch->id_to_loc,
-        &asynch->workspace,
-        asynch->forcings,
+        asynch->globals,
         asynch->db_connections,
+        print_level);
+}
+
+void Asynch_Advance_Update_Steps(AsynchSolver* asynch, int print_level)
+{
+    Advance_Update_Steps(
+        asynch->my_sys, asynch->my_N,
+        asynch->globals,
+        &asynch->workspace,
         print_level);
 }
 

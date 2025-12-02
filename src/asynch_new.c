@@ -83,7 +83,8 @@ static void My_Asynch_Advance(AsynchSolver* asynch, int print_level)
         if (my_rank == 0) printf("asynch->globals->t: %g, maxtime: %g\n", asynch->globals->t, maxtime);
 
         Asynch_Advance_Handle_Reservoir_Rewrite(asynch, print_level);
-        Asynch_Advance_Update_Forcings_And_Steps(asynch, print_level);
+        Asynch_Advance_Update_Forcings(asynch, print_level);
+        Asynch_Advance_Update_Steps(asynch, print_level);
         Asynch_Advance_Links_One_Window(asynch, maxtime, done, print_flag, print_level);
         Asynch_Advance_Finalize_Window(asynch, print_level);
     }

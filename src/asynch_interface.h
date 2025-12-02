@@ -191,7 +191,8 @@ void Asynch_Advance(AsynchSolver* asynch, int print_level);
 void Asynch_Advance_Init_Forcings(AsynchSolver* asynch, int print_level);
 double Asynch_Advance_Compute_Time_Window(AsynchSolver* asynch, short int* done, int print_level);
 void Asynch_Advance_Handle_Reservoir_Rewrite(AsynchSolver* asynch, int print_level);
-void Asynch_Advance_Update_Forcings_And_Steps(AsynchSolver* asynch, int print_level);
+void Asynch_Advance_Update_Forcings(AsynchSolver* asynch, int print_level);
+void Asynch_Advance_Update_Steps(AsynchSolver* asynch, int print_level);
 void Asynch_Advance_Links_One_Window(AsynchSolver* asynch, double maxtime, short int* done, bool print_flag, int print_level);
 void Asynch_Advance_Finalize_Window(AsynchSolver* asynch, int print_level);
 

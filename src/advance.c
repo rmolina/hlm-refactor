@@ -102,13 +102,10 @@ double Advance_Compute_Time_Window(
     return maxtime;
 }
 
-void Advance_Update_Forcings_And_Steps(
+static void update_forcings(
     Link *sys, unsigned int N,
-    Link **my_sys, unsigned int my_N,
-    GlobalVars* globals,
     int* assignments, short int* getting, unsigned int* res_list, unsigned int res_size, const Lookup * const id_to_loc,
-    Workspace* workspace,
-    Forcing* forcings,
+    GlobalVars* globals,
     ConnData* db_connections,
     int print_level)
 {
@@ -122,7 +119,20 @@ void Advance_Update_Forcings_And_Steps(
 
     if ((print_level >= 2) && (my_rank == 0))
     {
-        printf("done.\n[%i] Solving...", my_rank);
+        printf("done.\n");
+        fflush(stdout);
+    }
+}
+
+static void update_step_sizes(
+    Link **my_sys, unsigned int my_N,
+    GlobalVars* globals,
+    Workspace* workspace,
+    int print_level)
+{
+    if ((print_level >= 2) && (my_rank == 0))
+    {
+        printf("[%i] Solving...", my_rank);
         fflush(stdout);
     }
 
@@ -134,6 +144,25 @@ void Advance_Update_Forcings_And_Steps(
 
     //This might be needed. Sometimes some procs get stuck in Finish for communication, but makes runs much slower.
     MPI_Barrier(MPI_COMM_WORLD);
+}
+
+void Advance_Update_Forcings(
+    Link *sys, unsigned int N,
+    int* assignments, short int* getting, unsigned int* res_list, unsigned int res_size, const Lookup * const id_to_loc,
+    GlobalVars* globals,
+    ConnData* db_connections,
+    int print_level)
+{
+    update_forcings(sys, N, assignments, getting, res_list, res_size, id_to_loc, globals, db_connections, print_level);
+}
+
+void Advance_Update_Steps(
+    Link **my_sys, unsigned int my_N,
+    GlobalVars* globals,
+    Workspace* workspace,
+    int print_level)
+{
+    update_step_sizes(my_sys, my_N, globals, workspace, print_level);
 }
 
 void Advance_Links_One_Window(
@@ -476,11 +505,14 @@ void Advance(
             id_to_loc, print_level, done);
 
         Advance_Handle_Reservoir_Rewrite(my_sys, my_N, globals, outputfile, print_level);
-        
-        Advance_Update_Forcings_And_Steps(
-            sys, N, my_sys, my_N, globals,
+
+        Advance_Update_Forcings(
+            sys, N,
             assignments, getting, res_list, res_size,
-            id_to_loc, workspace, forcings, db_connections, print_level);
+            id_to_loc, globals, db_connections, print_level);
+        Advance_Update_Steps(
+            my_sys, my_N,
+            globals, workspace, print_level);
         Advance_Links_One_Window(
             sys, my_sys, my_N, globals,
             assignments, workspace, forcings, db_connections,

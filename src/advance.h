@@ -49,14 +49,17 @@ void Advance_Handle_Reservoir_Rewrite(
     FILE* outputfile,
     int print_level);
 
-void Advance_Update_Forcings_And_Steps(
+void Advance_Update_Forcings(
     Link *sys, unsigned int N,
+    int* assignments, short int* getting, unsigned int* res_list, unsigned int res_size, const Lookup * const id_to_loc,
+    GlobalVars* globals,
+    ConnData* db_connections,
+    int print_level);
+
+void Advance_Update_Steps(
     Link **my_sys, unsigned int my_N,
     GlobalVars* globals,
-    int* assignments, short int* getting, unsigned int* res_list, unsigned int res_size, const Lookup * const id_to_loc,
     Workspace* workspace,
-    Forcing* forcings,
-    ConnData* db_connections,
     int print_level);
 
 void Advance_Links_One_Window(
