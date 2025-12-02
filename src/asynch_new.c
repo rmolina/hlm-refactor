@@ -80,6 +80,7 @@ static void My_Asynch_Advance(AsynchSolver* asynch, int print_level)
     while (asynch->globals->t < asynch->globals->maxtime)
     {
         double maxtime = Asynch_Advance_Compute_Time_Window(asynch, done, print_level);
+        if (my_rank == 0) printf("asynch->globals->t: %g, maxtime: %g\n", asynch->globals->t, maxtime);
 
         Asynch_Advance_Handle_Reservoir_Rewrite(asynch, print_level);
         Asynch_Advance_Update_Forcings_And_Steps(asynch, print_level);
