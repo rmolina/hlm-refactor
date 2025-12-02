@@ -15,7 +15,7 @@
 #include <structs.h>
 
 
-static void init_forcing_passes(
+void Advance_Init_Forcings(
     GlobalVars* globals,
     Forcing* forcings,
     ConnData* db_connections,
@@ -36,7 +36,7 @@ static void init_forcing_passes(
         printf("done.\n");
 }
 
-static double compute_time_window(
+double Advance_Compute_Time_Window(
     Link *sys, unsigned int N,
     Link **my_sys, unsigned int my_N,
     GlobalVars* globals,
@@ -102,7 +102,7 @@ static double compute_time_window(
     return maxtime;
 }
 
-static void update_forcings_and_steps(
+void Advance_Update_Forcings_And_Steps(
     Link *sys, unsigned int N,
     Link **my_sys, unsigned int my_N,
     GlobalVars* globals,
@@ -136,7 +136,7 @@ static void update_forcings_and_steps(
     MPI_Barrier(MPI_COMM_WORLD);
 }
 
-static void advance_links_one_window(
+void Advance_Links_One_Window(
     Link *sys,
     Link **my_sys, unsigned int my_N,
     GlobalVars* globals,
@@ -366,7 +366,7 @@ static void advance_links_one_window(
     }
 }
 
-static void handle_reservoir_rewrite(
+void Advance_Handle_Reservoir_Rewrite(
     Link **my_sys, unsigned int my_N,
     GlobalVars* globals,
     FILE* outputfile,
@@ -412,7 +412,7 @@ static void handle_reservoir_rewrite(
         printf("done.\n");
 }
 
-static void finalize_window(
+void Advance_Finalize_Window(
     Link *sys,
     int* assignments,
     GlobalVars* globals,
@@ -461,7 +461,7 @@ void Advance(
 	if (print_level >= 1)
 		print_flag = true;
 
-    init_forcing_passes(globals, forcings, db_connections, print_level);
+    Advance_Init_Forcings(globals, forcings, db_connections, print_level);
 
     ////Snapshot passes
     //if (globals->dump_loc_flag == 4)
@@ -470,23 +470,23 @@ void Advance(
     //Start the main loop
     while (globals->t < globals->maxtime)
     {
-        double maxtime = compute_time_window(
+        double maxtime = Advance_Compute_Time_Window(
             sys, N, my_sys, my_N, globals,
             assignments, forcings, db_connections,
             id_to_loc, print_level, done);
 
-        handle_reservoir_rewrite(my_sys, my_N, globals, outputfile, print_level);
+        Advance_Handle_Reservoir_Rewrite(my_sys, my_N, globals, outputfile, print_level);
         
-        update_forcings_and_steps(
+        Advance_Update_Forcings_And_Steps(
             sys, N, my_sys, my_N, globals,
             assignments, getting, res_list, res_size,
             id_to_loc, workspace, forcings, db_connections, print_level);
-        advance_links_one_window(
+        Advance_Links_One_Window(
             sys, my_sys, my_N, globals,
             assignments, workspace, forcings, db_connections,
             my_data, outputfile, done, maxtime, print_flag, print_level);
 
-        finalize_window(sys, assignments, globals, my_data, print_level);
+        Advance_Finalize_Window(sys, assignments, globals, my_data, print_level);
     }
 
     if (my_rank == 0)

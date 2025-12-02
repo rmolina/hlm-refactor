@@ -68,6 +68,22 @@ asynch_exe = executable(
   ],
   install : true)
 
+asynch_new_exe = executable(
+  'asynch_new',
+  ['optparse.c', 'asynch_new.c'],
+  include_directories : [src_inc, config_inc],
+  link_with : libasynch,
+  dependencies : [
+    zlib_dep,
+    hdf5_dep,
+    pq_dep,
+    metis_dep,
+    blas_dep,
+    lapack_dep,
+    m_dep,
+  ],
+  install : true)
+
 install_headers(
   'structs.h',
   'structs_fwd.h',

@@ -479,6 +479,68 @@ void Asynch_Advance(AsynchSolver* asynch, int print_level)
         asynch->id_to_loc, &asynch->workspace, asynch->forcings, asynch->db_connections, asynch->my_data, print_level, asynch->outputfile);
 }
 
+void Asynch_Advance_Init_Forcings(AsynchSolver* asynch, int print_level)
+{
+    Advance_Init_Forcings(asynch->globals, asynch->forcings, asynch->db_connections, print_level);
+}
+
+double Asynch_Advance_Compute_Time_Window(AsynchSolver* asynch, short int* done, int print_level)
+{
+    return Advance_Compute_Time_Window(
+        asynch->sys, asynch->N,
+        asynch->my_sys, asynch->my_N,
+        asynch->globals,
+        asynch->assignments,
+        asynch->forcings,
+        asynch->db_connections,
+        asynch->id_to_loc,
+        print_level,
+        done);
+}
+
+void Asynch_Advance_Handle_Reservoir_Rewrite(AsynchSolver* asynch, int print_level)
+{
+    Advance_Handle_Reservoir_Rewrite(asynch->my_sys, asynch->my_N, asynch->globals, asynch->outputfile, print_level);
+}
+
+void Asynch_Advance_Update_Forcings_And_Steps(AsynchSolver* asynch, int print_level)
+{
+    Advance_Update_Forcings_And_Steps(
+        asynch->sys, asynch->N,
+        asynch->my_sys, asynch->my_N,
+        asynch->globals,
+        asynch->assignments, asynch->getting,
+        asynch->res_list, asynch->res_size,
+        asynch->id_to_loc,
+        &asynch->workspace,
+        asynch->forcings,
+        asynch->db_connections,
+        print_level);
+}
+
+void Asynch_Advance_Links_One_Window(AsynchSolver* asynch, double maxtime, short int* done, bool print_flag, int print_level)
+{
+    Advance_Links_One_Window(
+        asynch->sys,
+        asynch->my_sys, asynch->my_N,
+        asynch->globals,
+        asynch->assignments,
+        &asynch->workspace,
+        asynch->forcings,
+        asynch->db_connections,
+        asynch->my_data,
+        asynch->outputfile,
+        done,
+        maxtime,
+        print_flag,
+        print_level);
+}
+
+void Asynch_Advance_Finalize_Window(AsynchSolver* asynch, int print_level)
+{
+    Advance_Finalize_Window(asynch->sys, asynch->assignments, asynch->globals, asynch->my_data, print_level);
+}
+
 
 //Returns 0 if snapshot was made, 1 if an error was encountered, -1 if no snapshot was taken
 int Asynch_Take_System_Snapshot(AsynchSolver* asynch, char* preface)
